@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .score-card {
+            text-align: center;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            background-color: #f0f8ff;
+        }
+        .score-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .score-total {
+            font-size: 24px;
+            color: #666;
+        }
+        .score-percentage {
+            font-size: 32px;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+        .result-message {
+            font-size: 20px;
+            margin: 20px 0;
+        }
+        .answer-review {
+            margin: 30px 0;
+        }
+        .answer-item {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 5px solid #ddd;
+        }
+        .correct {
+            border-left-color: #4CAF50;
+            background-color: #f1f8e9;
+        }
+        .incorrect {
+            border-left-color: #f44336;
+            background-color: #ffebee;
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .user-answer, .correct-answer {
+            margin: 5px 0;
+        }
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fff8e1;
+            border-radius: 3px;
+            font-style: italic;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn-restart {
+            background-color: #2196F3;
+        }
+        .btn-restart:hover {
+            background-color: #0b7dda;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Results</h1>
+        
+        <div class="score-card">
+            <h2>Your Score</h2>
+            <div class="score-number">{{ score }}/{{ total }}</div>
+            <div class="score-percentage">{{ percentage }}%</div>
+            
+            <div class="result-message">
+                {% if percentage >= 80 %}
+                🎉 Excellent! You have mastered Python fundamentals!
+                {% elif percentage >= 60 %}
+                👍 Good job! You have a solid understanding of Python basics!
+                {% elif percentage >= 40 %}
+                📚 Not bad! Keep practicing to improve your Python skills!
+                {% else %}
+                📖 Keep learning! Review the basics and try again!
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="answer-review">
+            <h2>Answer Review</h2>
+            
+            {% for answer in answers %}
+            <div class="answer-item {% if answer.is_correct %}correct{% else %}incorrect{% endif %}">
+                <div class="question-text">Question {{ loop.index }}: {{ answer.question }}</div>
+                
+                <div class="user-answer">
+                    <strong>Your answer:</strong> 
+                    {{ answer.user_answer }}
+                    {% if answer.is_correct %} ✅{% else %} ❌{% endif %}
+                </div>
+                
+                {% if not answer.is_correct %}
+                <div class="correct-answer">
+                    <strong>Correct answer:</strong> {{ answer.correct_answer }}
+                </div>
+                {% endif %}
+                
+                {% if answer.explanation %}
+                <div class="explanation">
+                    <strong>Explanation:</strong> {{ answer.explanation }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="btn-container">
+            <a href="{{ url_for('restart') }}" class="btn btn-restart">Take Quiz Again</a>
+            <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

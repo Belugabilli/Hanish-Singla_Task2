@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "question": "Which of the following is the correct way to create a list in Python?",
+        "options": {
+            "A": "my_list = (1, 2, 3)",
+            "B": "my_list = [1, 2, 3]",
+            "C": "my_list = {1, 2, 3}",
+            "D": "my_list = <1, 2, 3>"
+        },
+        "correct_answer": "B",
+        "explanation": "Square brackets [] define a list. (Parentheses are for tuples, curly braces for sets/dicts)."
+    },
+    {
+        "id": 2,
+        "question": "What is the output of `print(type(5 / 2))` in Python 3?",
+        "options": {
+            "A": "<class 'int'>",
+            "B": "<class 'float'>",
+            "C": "<class 'double'>",
+            "D": "<class 'decimal'>"
+        },
+        "correct_answer": "B",
+        "explanation": "In Python 3, the `/` operator always returns a float."
+    },
+    {
+        "id": 3,
+        "question": "Which keyword is used to define a function in Python?",
+        "options": {
+            "A": "func",
+            "B": "define",
+            "C": "function",
+            "D": "def"
+        },
+        "correct_answer": "D",
+        "explanation": "`def` is the short keyword for 'define function.'"
+    },
+    {
+        "id": 4,
+        "question": "How do you start a comment in Python?",
+        "options": {
+            "A": "//",
+            "B": "/*",
+            "C": "#",
+            "D": "--"
+        },
+        "correct_answer": "C",
+        "explanation": "The hash symbol `#` is used for single-line comments."
+    },
+    {
+        "id": 5,
+        "question": "Which method is used to remove the last element from a list?",
+        "options": {
+            "A": "list.remove()",
+            "B": "list.delete()",
+            "C": "list.pop()",
+            "D": "list.discard()"
+        },
+        "correct_answer": "C",
+        "explanation": "`pop()` removes and returns the last item by default."
+    },
+    {
+        "id": 6,
+        "question": "What will be the output of `'Python' * 2`?",
+        "options": {
+            "A": "Python2",
+            "B": "Python Python",
+            "C": "PythonPython",
+            "D": "Error"
+        },
+        "correct_answer": "C",
+        "explanation": "The `*` operator repeats a string times without adding spaces."
+    },
+    {
+        "id": 7,
+        "question": "Which operator is used for 'floor division' (division that results in a whole number)?",
+        "options": {
+            "A": "/",
+            "B": "//",
+            "C": "%",
+            "D": "div"
+        },
+        "correct_answer": "B",
+        "explanation": "`//` performs floor division (e.g., 5 // 2 = 2)."
+    },
+    {
+        "id": 8,
+        "question": "How do you create a dictionary in Python?",
+        "options": {
+            "A": "{\"key\": \"value\"}",
+            "B": "[\"key\": \"value\"]",
+            "C": "(\"key\": \"value\")",
+            "D": "<key: value>"
+        },
+        "correct_answer": "A",
+        "explanation": "Dictionaries use curly braces with key-value pairs separated by colons."
+    },
+    {
+        "id": 9,
+        "question": "What does the `len()` function return when called on a string?",
+        "options": {
+            "A": "The memory size of the string.",
+            "B": "The number of characters in the string.",
+            "C": "The index of the last character.",
+            "D": "The number of words in the string."
+        },
+        "correct_answer": "B",
+        "explanation": "`len()` returns the count of items/characters."
+    },
+    {
+        "id": 10,
+        "question": "Which of these is a valid variable name in Python?",
+        "options": {
+            "A": "2_variable",
+            "B": "variable-name",
+            "C": "_variable_name",
+            "D": "variable name"
+        },
+        "correct_answer": "C",
+        "explanation": "Variable names can start with an underscore or letter, but not a number, and cannot contain spaces or hyphens."
+    }
+]
